@@ -1,0 +1,26 @@
+# docker-compose.yml : décrit les 3 conteneurs et le réseau bridge qui les relie
+# Navigateur --> frontend (Nginx) == bridge-net ==> backend (Express) --> redis
+name: top10-music
+
+services:
+  frontend:
+    build: ./frontend                  # image construite avec frontend/Dockerfile
+    ports:
+      - "8081:80"                      # SEUL port publié : http://localhost:8080
+    networks: [bridge-net]
+    depends_on: [backend]              # démarre après le backend
+
+  backend:
+    build: ./backend                   # image construite avec backend/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379    # "redis" = nom du service ci-dessous
+    networks: [bridge-net]             # pas de "ports" : invisible depuis l'extérieur
+    depends_on: [redis]
+
+  redis:
+    image: redis:7-alpine              # image officielle, rien à construire
+    networks: [bridge-net]             # pas de "ports" : invisible depuis l'extérieur
+
+networks:
+  bridge-net:
+    driver: bridge                     # réseau privé : les conteneurs se joignent par leur nom

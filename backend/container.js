@@ -8,7 +8,7 @@ const RedisCachedProvider = require("./providers/RedisCachedProvider");
 const AppleProvider = require("./providers/AppleProvider");
 const DeezerProvider = require("./providers/DeezerProvider");
 
-// client Redis : adresse lue dans la variable d'environnement REDIS_URL (donnée par "docker run -e")
+// client Redis : adresse lue dans la variable d'environnement REDIS_URL (donnée par docker-compose.yml)
 const redis = createClient({
   url: process.env.REDIS_URL || "redis://localhost:6379",
   socket: { reconnectStrategy: (n) => Math.min(n * 500, 5000) }, // réessaie toutes les 0,5 à 5 s

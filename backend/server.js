@@ -1,13 +1,11 @@
 // server.js : démarre Express et relie chaque route au MusicController
+// API pure (JSON) : la page web est servie par le conteneur frontend (Nginx)
 // Ne connaît NI MusicService NI Apple NI Deezer
 const express = require("express");      // Function : module Express
 const musicController = require("./container"); // MusicController (assemblé dans container.js)
 
 const app = express();                   // [OBJET] Object : application Express
 const PORT = 3000;                       // Number
-
-// middleware : sert index.html, client.js, style.css
-app.use(express.static("public"));
 
 // routes -> contrôleur ; [CALLBACK] (req, res) => ... appelé par Express à chaque requête
 app.get("/api/providers", (req, res) => musicController.getProviders(req, res));

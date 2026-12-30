@@ -19,7 +19,7 @@ RUN npm install
 COPY . .
 
 # EXPOSE : indique que l'application écoute sur le port 3000 (documentation)
-# il faut quand même publier le port au lancement : docker run -p 3000:3000
+# port NON publié : seul le frontend y accède, par le réseau bridge
 EXPOSE 3000
 
 # CMD : commande lancée au démarrage du conteneur (docker run)
